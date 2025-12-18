@@ -104,11 +104,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     // LINKS: Nur Logo, Hilfekarten, Installationskarte (ID/Passwort sind jetzt rechts)
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      if (bind.isCustomClient())
-        Align(
-          alignment: Alignment.center,
-          child: loadPowered(context),
-        ),
+      // "Unterstützt von" Text entfernt - nur noch Logo
       Align(
         alignment: Alignment.center,
         child: loadLogo(),
@@ -213,26 +209,29 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final model = gFFI.serverModel;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+      color: Colors.white,  // Weißer Hintergrund
+      padding: const EdgeInsets.all(20),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,  // Linksbündig
         children: [
-          // Hinweistext oben
+          // Hinweistext oben - blau, linksbündig, 30% größer
           Text(
             "Diese ID an MEYER EDV geben:",
             style: TextStyle(
-              fontSize: 16,
-              color: Theme.of(context).textTheme.titleLarge?.color?.withOpacity(0.6),
+              fontSize: 21,  // 16 * 1.3 = ~21
+              fontWeight: FontWeight.w500,
+              color: MyTheme.accent,  // MEYER EDV Blau
             ),
           ),
-          SizedBox(height: 10),
-          // ID: mit großer Zahl
+          SizedBox(height: 15),
+          // ID: mit großer Zahl - alles in blau
           GestureDetector(
             onDoubleTap: () {
               Clipboard.setData(ClipboardData(text: model.serverId.text));
               showToast(translate("Copied"));
             },
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
@@ -241,7 +240,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   style: TextStyle(
                     fontSize: 44,
                     fontWeight: FontWeight.bold,
-                    color: MyTheme.accent,
+                    color: MyTheme.accent,  // MEYER EDV Blau
                   ),
                 ),
                 Flexible(
@@ -257,6 +256,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                     style: TextStyle(
                       fontSize: 44,
                       fontWeight: FontWeight.bold,
+                      color: MyTheme.accent,  // MEYER EDV Blau
                     ),
                   ).workaroundFreezeLinuxMint(),
                 ),
@@ -307,11 +307,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildPasswordBoard2(BuildContext context, ServerModel model) {
     RxBool refreshHover = false.obs;
     RxBool editHover = false.obs;
-    final textColor = Theme.of(context).textTheme.titleLarge?.color;
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+      color: Colors.white,  // Weißer Hintergrund
+      padding: const EdgeInsets.all(20),
       child: GestureDetector(
         onDoubleTap: () {
           if (showOneTime) {
@@ -320,7 +321,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           }
         },
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,  // Linksbündig
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
@@ -329,7 +330,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               style: TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
-                color: MyTheme.accent,
+                color: MyTheme.accent,  // MEYER EDV Blau
               ),
             ),
             Flexible(
@@ -345,6 +346,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
+                  color: MyTheme.accent,  // MEYER EDV Blau
                 ),
               ).workaroundFreezeLinuxMint(),
             ),
@@ -357,7 +359,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       quarterTurns: 2,
                       child: Icon(
                         Icons.refresh,
-                        color: refreshHover.value ? textColor : Color(0xFFDDDDDD),
+                        color: refreshHover.value ? MyTheme.accent : Color(0xFFDDDDDD),
                         size: 24,
                       ))),
                 ),
@@ -370,7 +372,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   child: Obx(
                     () => Icon(
                       Icons.edit,
-                      color: editHover.value ? textColor : Color(0xFFDDDDDD),
+                      color: editHover.value ? MyTheme.accent : Color(0xFFDDDDDD),
                       size: 24,
                     ).marginOnly(left: 8),
                   ),
