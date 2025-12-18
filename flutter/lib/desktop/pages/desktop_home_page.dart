@@ -208,7 +208,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+      margin: const EdgeInsets.only(left: 40, right: 40, top: 10, bottom: 2),
       color: Colors.white,  // Weißer Hintergrund
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -312,7 +312,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+      margin: const EdgeInsets.only(left: 40, right: 40, top: 2, bottom: 10),
       color: Colors.white,  // Weißer Hintergrund
       padding: const EdgeInsets.all(20),
       child: GestureDetector(

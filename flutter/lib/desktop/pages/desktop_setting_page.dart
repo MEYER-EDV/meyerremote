@@ -2359,6 +2359,36 @@ class _AboutState extends State<_About> {
                 )),
               ).marginSymmetric(vertical: 4.0),
               const SizedBox(height: 8.0),
+              // Lizenzhinweis
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.orange[50],
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.orange[200]!),
+                ),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                child: SelectionArea(
+                    child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Open-Source-Lizenz',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: Colors.orange[900]),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Diese Software basiert auf RustDesk und steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). '
+                      'Der Quellcode ist auf Anfrage erhältlich unter info@meyer-edv.com',
+                      style: TextStyle(color: Colors.orange[900], fontSize: 12, height: 1.4),
+                    ),
+                  ],
+                )),
+              ).marginSymmetric(vertical: 4.0),
+              const SizedBox(height: 8.0),
               Container(
                 decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
                 padding:

@@ -187,6 +187,12 @@ class _PeersViewState extends State<_PeersView>
       child: Consumer<Peers>(builder: (context, peers, child) {
         if (peers.peers.isEmpty) {
           gFFI.peerTabModel.setCurrentTabCachedPeers([]);
+          final emptyKey = _emptyMessages[widget.peers.loadEvent] ?? 'Empty';
+          final emptyText = translate(emptyKey);
+          // Wenn Übersetzung leer oder gleich dem Key ist, nichts anzeigen
+          if (emptyText.isEmpty || emptyText == emptyKey) {
+            return const SizedBox.shrink();
+          }
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -197,9 +203,7 @@ class _PeersViewState extends State<_PeersView>
                   size: 40,
                 ).paddingOnly(bottom: 10),
                 Text(
-                  translate(
-                    _emptyMessages[widget.peers.loadEvent] ?? 'Empty',
-                  ),
+                  emptyText,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Theme.of(context).tabBarTheme.labelColor,
