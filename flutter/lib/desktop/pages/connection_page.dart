@@ -131,9 +131,7 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
             ),
             // stop
             if (!isIncomingOnly) startServiceWidget(),
-            // ready && public
-            // No need to show the guide if is custom client.
-            if (!isIncomingOnly) setupServerWidget(),
+            // Server-Hinweis entfernt - MEYER EDV hat eigenen Server
           ],
         );
 
@@ -205,6 +203,9 @@ class _ConnectionPageState extends State<ConnectionPage>
   final FocusNode _idFocusNode = FocusNode();
   final TextEditingController _idEditingController = TextEditingController();
 
+  // Reaktive Variable für ID-Länge (für Verbinden-Button)
+  final RxInt _idLength = 0.obs;
+
   String selectedConnectionType = 'Connect';
 
   bool isWindowMinimized = false;
@@ -227,6 +228,7 @@ class _ConnectionPageState extends State<ConnectionPage>
         if (lastRemoteId != _idController.id) {
           setState(() {
             _idController.id = lastRemoteId;
+            _idLength.value = lastRemoteId.replaceAll(' ', '').length;
           });
         }
       });
@@ -436,6 +438,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                           inputFormatters: [IDTextInputFormatter()],
                           onChanged: (v) {
                             _idController.id = v;
+                            _idLength.value = v.replaceAll(' ', '').length;
                           },
                           onSubmitted: (_) {
                             onConnect();
@@ -445,6 +448,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                   onSelected: (option) {
                     setState(() {
                       _idController.id = option.id;
+                      _idLength.value = option.id.replaceAll(' ', '').length;
                       FocusScope.of(context).unfocus();
                     });
                   },
@@ -515,16 +519,23 @@ class _ConnectionPageState extends State<ConnectionPage>
             Padding(
               padding: const EdgeInsets.only(top: 13.0),
               child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                SizedBox(
-                  height: 28.0,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      onConnect();
-                    },
-                    child: Text(translate("Connect")),
-                  ),
+                // Verbinden-Button nur zeigen wenn mindestens 5 Zeichen eingegeben
+                Obx(() => _idLength.value >= 5
+                  ? SizedBox(
+                      height: 28.0,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          onConnect();
+                        },
+                        child: Text(translate("Connect")),
+                      ),
+                    )
+                  : SizedBox.shrink()
                 ),
-                const SizedBox(width: 8),
+                Obx(() => _idLength.value >= 5
+                  ? const SizedBox(width: 8)
+                  : SizedBox.shrink()
+                ),
                 Container(
                   height: 28.0,
                   width: 28.0,

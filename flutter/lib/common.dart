@@ -45,6 +45,7 @@ import 'package:flutter_hbb/native/win32.dart'
 import 'package:flutter_hbb/native/common.dart'
     if (dart.library.html) 'package:flutter_hbb/web/common.dart';
 import 'package:flutter_hbb/utils/http_service.dart' as http;
+import 'package:google_fonts/google_fonts.dart';
 
 final globalKey = GlobalKey<NavigatorState>();
 final navigationBarKey = GlobalKey();
@@ -250,16 +251,17 @@ class MyTheme {
   MyTheme._();
 
   static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
+  // MEYER EDV Dunkelblau
+  static const Color accent = Color(0xFF37527F);
+  static const Color accent50 = Color(0x7737527F);
+  static const Color accent80 = Color(0xCC37527F);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF00B6F0);
+  static const Color idColor = Color(0xFF37527F);  // MEYER EDV Dunkelblau
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
-  static const Color cmIdColor = Color(0xFF21790B);
+  static const Color cmIdColor = Color(0xFF37527F);  // MEYER EDV Dunkelblau
   static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF2C8CFF);
+  static const Color button = Color(0xFF37527F);  // MEYER EDV Dunkelblau
   static const Color hoverBorder = Color(0xFF999999);
 
   // ListTile
@@ -401,13 +403,13 @@ class MyTheme {
             ),
           )
         : null,
-    textTheme: const TextTheme(
-        titleLarge: TextStyle(fontSize: 19, color: Colors.black87),
-        titleSmall: TextStyle(fontSize: 14, color: Colors.black87),
-        bodySmall: TextStyle(fontSize: 12, color: Colors.black87, height: 1.25),
-        bodyMedium:
-            TextStyle(fontSize: 14, color: Colors.black87, height: 1.25),
-        labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.accent80)),
+    // MEYER EDV: JOST Schrift
+    textTheme: GoogleFonts.jostTextTheme().copyWith(
+        titleLarge: GoogleFonts.jost(fontSize: 19, color: Colors.black87),
+        titleSmall: GoogleFonts.jost(fontSize: 14, color: Colors.black87),
+        bodySmall: GoogleFonts.jost(fontSize: 12, color: Colors.black87, height: 1.25),
+        bodyMedium: GoogleFonts.jost(fontSize: 14, color: Colors.black87, height: 1.25),
+        labelLarge: GoogleFonts.jost(fontSize: 16.0, color: MyTheme.accent80)),
     cardColor: grayBg,
     hintColor: Color(0xFFAAAAAA),
     visualDensity: VisualDensity.adaptivePlatformDensity,
@@ -453,7 +455,7 @@ class MyTheme {
         style:
             MenuStyle(backgroundColor: MaterialStatePropertyAll(Colors.white))),
     colorScheme: ColorScheme.light(
-        primary: Colors.blue, secondary: accent, background: grayBg),
+        primary: accent, secondary: accent, background: grayBg),
     popupMenuTheme: PopupMenuThemeData(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -499,12 +501,13 @@ class MyTheme {
             ),
           )
         : null,
-    textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 19),
-      titleSmall: TextStyle(fontSize: 14),
-      bodySmall: TextStyle(fontSize: 12, height: 1.25),
-      bodyMedium: TextStyle(fontSize: 14, height: 1.25),
-      labelLarge: TextStyle(
+    // MEYER EDV: JOST Schrift
+    textTheme: GoogleFonts.jostTextTheme(ThemeData.dark().textTheme).copyWith(
+      titleLarge: GoogleFonts.jost(fontSize: 19),
+      titleSmall: GoogleFonts.jost(fontSize: 14),
+      bodySmall: GoogleFonts.jost(fontSize: 12, height: 1.25),
+      bodyMedium: GoogleFonts.jost(fontSize: 14, height: 1.25),
+      labelLarge: GoogleFonts.jost(
         fontSize: 16.0,
         fontWeight: FontWeight.bold,
         color: accent80,
@@ -561,7 +564,7 @@ class MyTheme {
         style: MenuStyle(
             backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
     colorScheme: ColorScheme.dark(
-      primary: Colors.blue,
+      primary: accent,
       secondary: accent,
       background: Color(0xFF24252B),
     ),

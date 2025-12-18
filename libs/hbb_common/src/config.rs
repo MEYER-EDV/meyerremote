@@ -58,7 +58,7 @@ lazy_static::lazy_static! {
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("MEYER EDV - Remote Tool".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -104,6 +104,21 @@ const NUM_CHARS: &[char] = &['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const CHARS: &[char] = &[
     '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+];
+
+// Längere Wörter für Passwort-Generierung (Kleinbuchstaben)
+const PASSWORD_WORDS: &[&str] = &[
+    "apfelbaum", "birnenkorb", "kirschkuchen", "orangensaft", "bananensplit", "traubenzucker", "wassermelone", "zitronentee",
+    "handschuh", "winterjacke", "lederhose", "streifenhemd", "turnschuh", "reisetasche", "baseballkappe", "regenmantel",
+    "schreibtisch", "drehstuhl", "stehlampe", "doppelbett", "ledersofa", "wandregal", "kleiderschrank", "gartenbank",
+    "sonnenschein", "mondschein", "sternenhimmel", "regenwolke", "sommerregen", "herbstwind", "winterschnee", "morgennebel",
+    "hauskatze", "schaferhund", "singvogel", "goldfisch", "feldmaus", "osterhase", "wildpferd", "milchkuh",
+    "sonnenblume", "apfelbaum", "wiesengras", "tannenwald", "bergspitze", "waldsee", "waldfluss", "sandstrand",
+    "sportwagen", "reisebus", "schnellzug", "radfahrer", "ruderboot", "rundflug", "eisenbahn", "funktaxi",
+    "lesebuch", "postbrief", "landkarte", "wandbild", "kinofilm", "volksmusik", "kartenspiel", "bildkunst",
+    "filterkaffee", "kraeutertee", "tafelwasser", "apfelsaft", "frischmilch", "vollkornbrot", "obstkuchen", "steinofenpizza",
+    "schulfreund", "nachbarhelfer", "baumeister", "vollprofi", "fachexperte", "teampartner", "sportteam", "wandergruppe",
+    "briefmarkensammler", "schatzfinder", "filmemacher", "ratgeber", "tuerhalter", "regalleger", "vordenker", "stadtplaner",
 ];
 
 pub const RENDEZVOUS_SERVERS: &[&str] = &["remote.meyer-edv.cloud"];
@@ -902,8 +917,12 @@ impl Config {
         }
     }
 
-    pub fn get_auto_password(length: usize) -> String {
-        Self::get_auto_password_with_chars(length, CHARS)
+    pub fn get_auto_password(_length: usize) -> String {
+        // Generiere Passwort im Format: wort + 3-4 stellige Zahl (z.B. "socke2025")
+        let mut rng = rand::thread_rng();
+        let word = PASSWORD_WORDS[rng.gen::<usize>() % PASSWORD_WORDS.len()];
+        let num: u16 = rng.gen_range(100..10000); // 3-4 stellige Zahl
+        format!("{}{}", word, num)
     }
 
     pub fn get_auto_numeric_password(length: usize) -> String {

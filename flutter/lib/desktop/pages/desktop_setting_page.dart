@@ -1620,12 +1620,12 @@ class _NetworkState extends State<_Network> with AutomaticKeepAliveClientMixin {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (!hideServer)
-                listTile(
-                  icon: Icons.dns_outlined,
-                  title: 'ID/Relay Server',
-                  onTap: () => showServerSettings(gFFI.dialogManager, setState),
-                ),
+              // Server-Einstellungen sind fest auf MEYER EDV Server konfiguriert
+              listTile(
+                icon: Icons.dns_outlined,
+                title: 'Server: remote.meyer-edv.cloud',
+                trailing: Icon(Icons.lock_outlined, size: 16, color: Colors.grey),
+              ),
               if (!hideProxy && !hideServer) divider,
               if (!hideProxy)
                 listTile(
@@ -2288,7 +2288,7 @@ class _AboutState extends State<_About> {
       final scrollController = ScrollController();
       return SingleChildScrollView(
         controller: scrollController,
-        child: _Card(title: translate('About RustDesk'), children: [
+        child: _Card(title: 'Über MEYER EDV Remote Tool', children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
