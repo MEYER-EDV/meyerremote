@@ -31,6 +31,8 @@ jobs:
       configuration: Release
       platform: x64
       target_version: Windows10
+    strategy:
+      fail-fast: false
 
   build-for-windows-flutter:
     name: ${{ matrix.job.target }}
