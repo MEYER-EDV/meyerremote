@@ -214,9 +214,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,  // Linksbündig
         children: [
-          // Hinweistext oben - blau, linksbündig, 30% größer
+          // Hinweistext oben - blau, linksbündig, 30% größer, ohne Doppelpunkt
           Text(
-            "Diese ID an MEYER EDV geben:",
+            "Diese ID an MEYER EDV geben",
             style: TextStyle(
               fontSize: 21,  // 16 * 1.3 = ~21
               fontWeight: FontWeight.w500,
@@ -224,7 +224,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             ),
           ),
           SizedBox(height: 15),
-          // ID: mit großer Zahl - alles in blau
+          // ID: mit großer Zahl - alles in blau auf weiß
           GestureDetector(
             onDoubleTap: () {
               Clipboard.setData(ClipboardData(text: model.serverId.text));
@@ -252,6 +252,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.zero,
                       isDense: true,
+                      filled: true,
+                      fillColor: Colors.white,  // Weißer Hintergrund für Textfeld
                     ),
                     style: TextStyle(
                       fontSize: 44,
@@ -342,6 +344,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
                   isDense: true,
+                  filled: true,
+                  fillColor: Colors.white,  // Weißer Hintergrund für Textfeld
                 ),
                 style: TextStyle(
                   fontSize: 30,

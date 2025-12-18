@@ -3618,7 +3618,7 @@ Widget loadPowered(BuildContext context) {
   ).marginOnly(top: 6);
 }
 
-// max 300 x 60
+// MEYER EDV Logo - volle Breite
 Widget loadLogo() {
   return FutureBuilder<ByteData>(
       future: rootBundle.load('assets/logo.png'),
@@ -3626,15 +3626,15 @@ Widget loadLogo() {
         if (snapshot.hasData) {
           final image = Image.asset(
             'assets/logo.png',
-            fit: BoxFit.contain,
+            fit: BoxFit.fitWidth,  // Volle Breite
             errorBuilder: (ctx, error, stackTrace) {
               return Container();
             },
           );
           return Container(
-            constraints: BoxConstraints(maxWidth: 300, maxHeight: 60),
+            width: double.infinity,  // Volle Breite des Containers
             child: image,
-          ).marginOnly(left: 12, right: 12, top: 12);
+          ).marginOnly(left: 0, right: 0, top: 8, bottom: 8);
         }
         return const Offstage();
       });
