@@ -13,7 +13,10 @@ src/version.rs
 *tgz
 cert.pfx
 *.bak
+# Ignore generated image files except res/ directory
 *png
+!res/*.png
+!flutter/assets/*.png
 *svg
 *jpg
 sciter.dll
