@@ -233,6 +233,3 @@ strip = true
 #opt-level = 'z' # only have smaller size after strip
 rpath = true
 
-# Pin pxfm to version that doesn't require edition 2024
-[patch.crates-io]
-pxfm = { git = "https://github.com/awxkee/pxfm", tag = "0.1.26" }

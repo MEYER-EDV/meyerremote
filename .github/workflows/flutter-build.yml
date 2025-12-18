@@ -13,7 +13,7 @@ on:
 env:
   SCITER_RUST_VERSION: "1.75"
   RUST_VERSION: "1.75"
-  MAC_RUST_VERSION: "1.81"
+  MAC_RUST_VERSION: "nightly"
   LLVM_VERSION: "15.0.6"
   FLUTTER_VERSION: "3.24.5"
   TAG_NAME: "${{ inputs.upload-tag }}"
