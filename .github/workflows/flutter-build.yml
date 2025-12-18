@@ -11,8 +11,8 @@ on:
         default: "nightly"
 
 env:
-  SCITER_RUST_VERSION: "1.75"
-  RUST_VERSION: "1.75"
+  SCITER_RUST_VERSION: "nightly"
+  RUST_VERSION: "nightly"
   MAC_RUST_VERSION: "nightly"
   LLVM_VERSION: "15.0.6"
   FLUTTER_VERSION: "3.24.5"
