@@ -94,7 +94,7 @@ BEGIN
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "meyeredv-remote" "\0"
             VALUE "LegalCopyright", "Copyright © 2025 MEYER EDV. All rights reserved." "\0"
-            VALUE "OriginalFilename", "meyeredv-remote.exe" "\0"
+            VALUE "OriginalFilename", "meyerremote.exe" "\0"
             VALUE "ProductName", "MEYER EDV Remote" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
