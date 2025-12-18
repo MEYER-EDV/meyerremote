@@ -1,5 +1,4 @@
 name: Build MEYER EDV Remote
-# Re-trigger workflow parsing
 
 on:
   workflow_dispatch:
@@ -11,9 +10,29 @@ on:
       - "docs/**"
       - "README.md"
 
+env:
+  RUST_VERSION: "nightly"
+  FLUTTER_VERSION: "3.24.5"
+  VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+  VCPKG_COMMIT_ID: "120deac3062162151622ca4860575a33844ba10b"
+  VERSION: "1.4.4"
+
 jobs:
-  run-ci:
-    uses: ./.github/workflows/flutter-build.yml
-    with:
-      upload-artifact: true
-      upload-tag: "nightly"
+  build-for-windows-flutter:
+    name: x86_64-pc-windows-msvc
+    runs-on: windows-2022
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Test echo
+        run: echo "Workflow is running!"
+
+      - name: Install flutter
+        uses: subosito/flutter-action@v2.12.0
+        with:
+          channel: "stable"
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: Check Flutter
+        run: flutter --version
