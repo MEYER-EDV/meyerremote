@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=MeyerRemote
+NoDisplay=true
+MimeType=x-scheme-handler/meyerremote;
+TryExec=meyerremote
+Exec=meyerremote %u
+Icon=meyerremote
+Terminal=false
+Type=Application
+StartupNotify=false
+StartupWMClass=meyerremote

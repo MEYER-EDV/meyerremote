@@ -99,6 +99,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
   var _enableIpv6Punch = false;
   var _isUsingPublicServer = false;
   var _allowAskForNoteAtEndOfConnection = false;
+  var _showPeerHistoryMenu = false;
 
   _SettingsState() {
     _enableAbr = option2bool(
@@ -139,6 +140,8 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
     _enableIpv6Punch = mainGetLocalBoolOptionSync(kOptionEnableIpv6Punch);
     _allowAskForNoteAtEndOfConnection =
         mainGetLocalBoolOptionSync(kOptionAllowAskForNoteAtEndOfConnection);
+    _showPeerHistoryMenu =
+        mainGetLocalBoolOptionSync(kOptionShowPeerHistoryMenu);
   }
 
   @override
@@ -798,7 +801,20 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 _allowAskForNoteAtEndOfConnection = newValue;
               });
             },
-          )
+          ),
+          if (!incomingOnly)
+            SettingsTile.switchTile(
+              title: Text(translate('Show peer history menu')),
+              initialValue: _showPeerHistoryMenu,
+              onToggle: (v) async {
+                await mainSetLocalBoolOption(kOptionShowPeerHistoryMenu, v);
+                final newValue =
+                    mainGetLocalBoolOptionSync(kOptionShowPeerHistoryMenu);
+                setState(() {
+                  _showPeerHistoryMenu = newValue;
+                });
+              },
+            ),
         ]),
         if (isAndroid)
           SettingsSection(title: Text(translate('Hardware Codec')), tiles: [

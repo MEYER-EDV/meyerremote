@@ -52,6 +52,7 @@ const String kAppTypeDesktopTerminal = "terminal";
 const String kWindowMainWindowOnTop = "main_window_on_top";
 const String kWindowGetWindowInfo = "get_window_info";
 const String kWindowGetScreenList = "get_screen_list";
+const String kWindowGetMainWindowBounds = "get_main_window_bounds";
 // This method is not used, maybe it can be removed.
 const String kWindowDisableGrabKeyboard = "disable_grab_keyboard";
 const String kWindowActionRebuild = "rebuild";
@@ -161,6 +162,7 @@ const String kOptionShowVirtualMouse = "show-virtual-mouse";
 const String kOptionVirtualMouseScale = "virtual-mouse-scale";
 const String kOptionShowVirtualJoystick = "show-virtual-joystick";
 const String kOptionAllowAskForNoteAtEndOfConnection = "allow-ask-for-note";
+const String kOptionShowPeerHistoryMenu = "show-peer-history-menu";
 
 // network options
 const String kOptionAllowWebSocket = "allow-websocket";

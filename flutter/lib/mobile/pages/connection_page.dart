@@ -64,22 +64,15 @@ class _ConnectionPageState extends State<ConnectionPage> {
     super.initState();
     _allPeersLoader.init(setState);
     _idFocusNode.addListener(onFocusChanged);
-    if (_idController.text.isEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final lastRemoteId = await bind.mainGetLastRemoteId();
-        if (lastRemoteId != _idController.id) {
-          setState(() {
-            _idController.id = lastRemoteId;
-          });
-        }
-      });
-    }
+    // MeyerRemote: Connection input field is always empty on startup
+    // Last remote ID restoration has been disabled
     Get.put<TextEditingController>(_idEditingController);
   }
 
   @override
   Widget build(BuildContext context) {
     Provider.of<FfiModel>(context);
+    final showPeerHistoryMenu = mainGetLocalBoolOptionSync(kOptionShowPeerHistoryMenu);
     return CustomScrollView(
       slivers: [
         SliverList(
@@ -88,10 +81,16 @@ class _ConnectionPageState extends State<ConnectionPage> {
             Obx(() => _buildUpdateUI(stateGlobal.updateUrl.value)),
           _buildRemoteIDTextField(),
         ])),
-        SliverFillRemaining(
-          hasScrollBody: true,
-          child: PeerTabPage(),
-        )
+        if (showPeerHistoryMenu)
+          SliverFillRemaining(
+            hasScrollBody: true,
+            child: PeerTabPage(),
+          )
+        else
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Container(),
+          )
       ],
     ).marginOnly(top: 2, left: 10, right: 10);
   }

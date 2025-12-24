@@ -208,7 +208,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
     return Container(
-      margin: const EdgeInsets.only(left: 40, right: 40, top: 10, bottom: 2),
+      margin: const EdgeInsets.only(left: 40, right: 40, top: 10, bottom: 0),
       color: Colors.white,  // Weißer Hintergrund
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -216,7 +216,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         children: [
           // Hinweistext oben - blau, linksbündig, 30% größer, ohne Doppelpunkt
           Text(
-            "Diese ID an MEYER EDV geben",
+            "Ihre ID an MEYER EDV geben",
             style: TextStyle(
               fontSize: 21,  // 16 * 1.3 = ~21
               fontWeight: FontWeight.w500,
@@ -312,7 +312,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
-      margin: const EdgeInsets.only(left: 40, right: 40, top: 2, bottom: 10),
+      margin: const EdgeInsets.only(left: 40, right: 40, top: 0, bottom: 10),
       color: Colors.white,  // Weißer Hintergrund
       padding: const EdgeInsets.all(20),
       child: GestureDetector(
@@ -481,19 +481,19 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             () async {
           bind.mainIsCanScreenRecording(prompt: true);
           watchIsCanScreenRecording = true;
-        }, help: 'Help', link: translate("doc_mac_permission"));
+        });
       } else if (!isOutgoingOnly && !bind.mainIsProcessTrusted(prompt: false)) {
         return buildInstallCard("Permissions", "config_acc", "Configure",
             () async {
           bind.mainIsProcessTrusted(prompt: true);
           watchIsProcessTrust = true;
-        }, help: 'Help', link: translate("doc_mac_permission"));
+        });
       } else if (!bind.mainIsCanInputMonitoring(prompt: false)) {
         return buildInstallCard("Permissions", "config_input", "Configure",
             () async {
           bind.mainIsCanInputMonitoring(prompt: true);
           watchIsInputMonitoring = true;
-        }, help: 'Help', link: translate("doc_mac_permission"));
+        });
       } else if (!isOutgoingOnly &&
           !svcStopped.value &&
           bind.mainIsInstalled() &&
@@ -789,6 +789,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       } else if (call.method == kWindowGetScreenList) {
         return jsonEncode(
             (await window_size.getScreenList()).map(screenToMap).toList());
+      } else if (call.method == kWindowGetMainWindowBounds) {
+        // Return the main window's position and size for centering dialogs
+        final position = await windowManager.getPosition();
+        final size = await windowManager.getSize();
+        return jsonEncode({
+          'x': position.dx,
+          'y': position.dy,
+          'width': size.width,
+          'height': size.height,
+        });
       } else if (call.method == kWindowActionRebuild) {
         reloadCurrentWindow();
       } else if (call.method == kWindowEventShow) {

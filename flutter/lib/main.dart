@@ -112,6 +112,7 @@ Future<void> main(List<String> args) async {
     desktopType = DesktopType.main;
     await windowManager.ensureInitialized();
     windowManager.setPreventClose(true);
+    windowManager.setMinimumSize(const Size(900, 500));
     if (isMacOS) {
       disableWindowMovable(kWindowId);
     }
@@ -307,6 +308,40 @@ void runConnectionManagerScreen() async {
 
 bool _isCmReadyToShow = false;
 
+/// Get the centered position over the main window for the CM window
+Future<Offset?> _getCmWindowPositionCenteredOnMainWindow(Size cmWindowSize) async {
+  try {
+    // Query the main window's bounds (position and size)
+    final result = await DesktopMultiWindow.invokeMethod(
+        kMainWindowId, kWindowGetMainWindowBounds, '');
+    if (result == null || result.isEmpty) {
+      debugPrint("Could not get main window bounds, using default positioning");
+      return null;
+    }
+
+    final bounds = jsonDecode(result);
+    final double mainX = bounds['x']?.toDouble() ?? 0;
+    final double mainY = bounds['y']?.toDouble() ?? 0;
+    final double mainWidth = bounds['width']?.toDouble() ?? 0;
+    final double mainHeight = bounds['height']?.toDouble() ?? 0;
+
+    if (mainWidth == 0 || mainHeight == 0) {
+      debugPrint("Invalid main window size, using default positioning");
+      return null;
+    }
+
+    // Calculate centered position over the main window
+    final double centerX = mainX + (mainWidth - cmWindowSize.width) / 2;
+    final double centerY = mainY + (mainHeight - cmWindowSize.height) / 2;
+
+    debugPrint("CM window centered at: ($centerX, $centerY) over main window at ($mainX, $mainY) size: ${mainWidth}x$mainHeight");
+    return Offset(centerX, centerY);
+  } catch (e) {
+    debugPrint("Error getting main window bounds: $e");
+    return null;
+  }
+}
+
 showCmWindow({bool isStartup = false}) async {
   if (isStartup) {
     WindowOptions windowOptions = getHiddenTitleBarWindowOptions(
@@ -318,17 +353,34 @@ showCmWindow({bool isStartup = false}) async {
       windowManager.focus(),
       windowManager.setOpacity(1)
     ]);
-    // ensure initial window size to be changed
-    await windowManager.setSizeAlignment(
-        kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+    // Position centered over the main window
+    final position = await _getCmWindowPositionCenteredOnMainWindow(
+        kConnectionManagerWindowSizeClosedChat);
+    if (position != null) {
+      await windowManager.setSize(kConnectionManagerWindowSizeClosedChat);
+      await windowManager.setPosition(position);
+    } else {
+      // Fallback to default positioning (top-right of primary screen)
+      await windowManager.setSizeAlignment(
+          kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+    }
     _isCmReadyToShow = true;
   } else if (_isCmReadyToShow) {
     if (await windowManager.getOpacity() != 1) {
       await windowManager.setOpacity(1);
       await windowManager.focus();
       await windowManager.minimize(); //needed
-      await windowManager.setSizeAlignment(
-          kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+      // Position centered over the main window
+      final position = await _getCmWindowPositionCenteredOnMainWindow(
+          kConnectionManagerWindowSizeClosedChat);
+      if (position != null) {
+        await windowManager.setSize(kConnectionManagerWindowSizeClosedChat);
+        await windowManager.setPosition(position);
+      } else {
+        // Fallback to default positioning
+        await windowManager.setSizeAlignment(
+            kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+      }
       windowOnTop(null);
     }
   }
@@ -592,3 +644,4 @@ Widget keyListenerBuilder(BuildContext context, Widget? child) {
     },
   );
 }
+

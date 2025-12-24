@@ -567,6 +567,14 @@ class _GeneralState extends State<_General> {
       kOptionAllowAskForNoteAtEndOfConnection,
       isServer: false,
     ));
+    if (!bind.isIncomingOnly()) {
+      children.add(_OptionCheckBox(
+        context,
+        'Show peer history menu',
+        kOptionShowPeerHistoryMenu,
+        isServer: false,
+      ));
+    }
     return _Card(title: 'Other', children: children);
   }
 

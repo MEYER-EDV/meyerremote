@@ -222,17 +222,8 @@ class _ConnectionPageState extends State<ConnectionPage>
     super.initState();
     _allPeersLoader.init(setState);
     _idFocusNode.addListener(onFocusChanged);
-    if (_idController.text.isEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final lastRemoteId = await bind.mainGetLastRemoteId();
-        if (lastRemoteId != _idController.id) {
-          setState(() {
-            _idController.id = lastRemoteId;
-            _idLength.value = lastRemoteId.replaceAll(' ', '').length;
-          });
-        }
-      });
-    }
+    // MeyerRemote: Connection input field is always empty on startup
+    // Last remote ID restoration has been disabled
     Get.put<TextEditingController>(_idEditingController);
     Get.put<IDTextEditingController>(_idController);
     windowManager.addListener(this);
@@ -306,6 +297,7 @@ class _ConnectionPageState extends State<ConnectionPage>
   @override
   Widget build(BuildContext context) {
     final isOutgoingOnly = bind.isOutgoingOnly();
+    final showPeerHistoryMenu = mainGetLocalBoolOptionSync(kOptionShowPeerHistoryMenu);
     return Column(
       children: [
         Expanded(
@@ -316,9 +308,12 @@ class _ConnectionPageState extends State<ConnectionPage>
                 Flexible(child: _buildRemoteIDTextField(context)),
               ],
             ).marginOnly(top: 22),
-            SizedBox(height: 12),
-            Divider().paddingOnly(right: 12),
-            Expanded(child: PeerTabPage()),
+            if (showPeerHistoryMenu) ...[
+              SizedBox(height: 12),
+              Divider().paddingOnly(right: 12),
+              Expanded(child: PeerTabPage()),
+            ] else
+              Expanded(child: Container()),
           ],
         ).paddingOnly(left: 12.0)),
         if (!isOutgoingOnly) const Divider(height: 1),
