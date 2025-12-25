@@ -121,8 +121,8 @@ const PASSWORD_WORDS: &[&str] = &[
     "briefmarkensammler", "schatzfinder", "filmemacher", "ratgeber", "tuerhalter", "regalleger", "vordenker", "stadtplaner",
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["remote.meyer-edv.cloud"];
-pub const RS_PUB_KEY: &str = "CGGRVBH+R6BJA4zKkTvMZeLAiS90ZpTfXSlUp4v12rQ=";
+pub const RENDEZVOUS_SERVERS: &[&str] = &[""];
+pub const RS_PUB_KEY: &str = "";
 
 pub const RENDEZVOUS_PORT: i32 = 22116;
 pub const RELAY_PORT: i32 = 22117;
