@@ -1087,8 +1087,9 @@ void showAbout(OverlayDialogManager dialogManager) {
             ),
             SizedBox(height: 16),
             Text(
-              '© ${DateTime.now().year} MEYER EDV GmbH',
+              'RustDesk © RustDesk Project\nModifications © MEYER EDV GmbH',
               style: TextStyle(color: Colors.grey),
+              textAlign: TextAlign.center,
             ),
           ],
         ),

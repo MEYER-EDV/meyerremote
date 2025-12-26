@@ -162,7 +162,7 @@ const String kOptionShowVirtualMouse = "show-virtual-mouse";
 const String kOptionVirtualMouseScale = "virtual-mouse-scale";
 const String kOptionShowVirtualJoystick = "show-virtual-joystick";
 const String kOptionAllowAskForNoteAtEndOfConnection = "allow-ask-for-note";
-const String kOptionShowPeerHistoryMenu = "show-peer-history-menu";
+const String kOptionShowPeerHistoryMenu = "allow-show-peer-history-menu";
 
 // network options
 const String kOptionAllowWebSocket = "allow-websocket";
